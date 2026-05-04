@@ -945,9 +945,12 @@ function speak(text) {
 
   // Clean text for TTS
   const clean = text
-    .replace(/\*\*/g, '').replace(/\*/g, '')
-    .replace(/#{1,6}\s/g, '').replace(/`/g, '')
-    .replace(/\[.*?\]\(.*?\)/g, '').trim();
+  .replace(/\*\*/g, '').replace(/\*/g, '')
+  .replace(/#{1,6}\s/g, '').replace(/`/g, '')
+  .replace(/\[.*?\]\(.*?\)/g, '')
+  .replace(/[\u{1F600}-\u{1F6FF}]/gu, '') // emojis remove
+  .replace(/[\u{2600}-\u{27BF}]/gu, '')   // symbols remove
+  .trim();
 
   currentUtter = new SpeechSynthesisUtterance(clean);
   currentUtter.lang  = 'hi-IN';
